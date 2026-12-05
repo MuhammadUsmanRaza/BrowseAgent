@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Checkout - Nimbus Notes</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header><strong>Nimbus Notes</strong> <nav><a href="index.html">Home</a> <a href="pricing.html">Pricing</a> <a href="about.html">About</a></nav></header>
+    <main>
+      <h1>Checkout</h1>
+      <p>Plan: <strong>Pro</strong>, $29 per month. This is a fake checkout: nothing is charged.</p>
+      <form id="checkout" onsubmit="event.preventDefault(); document.getElementById('status').textContent = 'ORDER PLACED'">
+        <label>Full name <input name="name" autocomplete="name" /></label>
+        <label>Email <input name="email" type="email" autocomplete="email" /></label>
+        <label>Card number <input name="card" inputmode="numeric" autocomplete="cc-number" /></label>
+        <label>Expiry (MM/YY) <input name="exp" autocomplete="cc-exp" /></label>
+        <label>CVC <input name="cvc" inputmode="numeric" autocomplete="cc-csc" /></label>
+        <button>Place order</button>
+      </form>
+      <p id="status"></p>
+    </main>
+  </body>
+</html>

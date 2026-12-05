@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+!.env.release.example
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+test-results/
+evals/results/
+backend/runs/
+extension/release/

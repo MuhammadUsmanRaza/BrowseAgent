@@ -1,0 +1,22 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> pick this repo.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: browseagent-api
+    runtime: docker
+    plan: free            # sleeps after 15 idle minutes; the next request waits about a minute
+    region: frankfurt     # pick the one nearest your Supabase project; cannot be changed later
+    rootDir: backend      # Dockerfile and build context
+    healthCheckPath: /health
+    envVars:
+      # Secrets: Render asks for these when the Blueprint is created. Never in git.
+      - key: SUPABASE_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      # The extension IDs allowed to call the API, as a JSON list:
+      # ["chrome-extension://lhllpaggfeofebnnomdcajbcffbaajdg"] (+ the Web Store ID once it has one)
+      - key: ALLOWED_ORIGINS
+        sync: false

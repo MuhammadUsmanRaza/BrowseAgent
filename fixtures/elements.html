@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Element zoo - Nimbus Notes</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header><strong>Nimbus Notes</strong> <nav><a href="index.html">Home</a> <a href="pricing.html">Pricing</a> <a href="about.html">About</a></nav></header>
+    <main>
+      <h1>Element zoo</h1>
+      <form id="f" onsubmit="event.preventDefault(); document.title = 'SUBMITTED'">
+        <label>Full name <input name="full" value="private value" /></label>
+        <input type="password" aria-label="Secret" value="hunter2" />
+        <input aria-label="Card" autocomplete="cc-number" />
+        <input aria-label="Code" autocomplete="one-time-code" />
+        <select aria-label="Plan"><option value="s">Starter</option><option value="p">Pro</option></select>
+        <textarea aria-label="Message">private draft</textarea>
+        <input aria-label="Locked" readonly />
+        <button>Send form</button>
+        <button type="button" id="plain">Plain button</button>
+      </form>
+      <button form="f" id="outside">Outside submit</button>
+      <a href="pricing.html" target="_blank">New tab link</a>
+      <a href="http://localhost:1/away" id="away">Other site</a>
+      <button style="display: none">Hidden display</button>
+      <button style="visibility: hidden">Hidden visibility</button>
+      <button disabled>Disabled button</button>
+      <div role="button" tabindex="0" onclick="this.dataset.hit = '1'">Div button</div>
+      <div id="host"></div>
+      <div style="height: 3000px"></div>
+      <script>
+        document.getElementById('host').attachShadow({ mode: 'open' }).innerHTML = '<button>Shadow button</button>'
+      </script>
+    </main>
+  </body>
+</html>

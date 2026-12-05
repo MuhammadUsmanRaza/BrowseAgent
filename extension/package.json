@@ -1,0 +1,33 @@
+{
+  "name": "browseagent-extension",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && npm run bundle",
+    "bundle": "vite build && vite build -c vite.content.config.ts",
+    "test": "vitest run --dir src",
+    "e2e": "node e2e/login.mjs && node e2e/agent.mjs && node e2e/package.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.109.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/chrome": "0.3.9",
+    "@types/node": "20.19.43",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "fflate": "0.8.3",
+    "playwright": "1.62.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "4.1.12"
+  }
+}

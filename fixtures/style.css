@@ -1,0 +1,4 @@
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 720px; padding: 24px; }
+header { border-bottom: 1px solid #ccc; padding-bottom: 12px; }
+nav { display: inline; margin-left: 24px; }
+td, th { padding: 4px 16px 4px 0; text-align: left; }

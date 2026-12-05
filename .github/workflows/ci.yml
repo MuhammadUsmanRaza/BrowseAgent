@@ -1,0 +1,64 @@
+# Runs on every push and pull request: lint, tests, type-check, and the backend image.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Ruff
+        run: |
+          uv run ruff check . ../evals
+          uv run ruff format --check app tests
+      - name: Pytest (a throwaway local Postgres; the model is scripted)
+        run: uv run pytest
+      - name: Eval grader tests
+        run: uv run pytest ../evals
+
+  extension:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: extension
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run bundle
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the backend image (the same one Render builds)
+        run: docker build -t browseagent-api backend
+      - name: Start it and check /health and /privacy
+        run: |
+          docker run -d --name api -p 8000:8000 -e SUPABASE_URL=https://example.supabase.co browseagent-api
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8000/health && break; sleep 1; done
+          curl -fs http://127.0.0.1:8000/health | grep -q '"status":"ok"'
+          curl -fs http://127.0.0.1:8000/privacy | grep -q 'BrowseAgent privacy policy'
+          docker exec api id -u | grep -qv '^0$'   # not running as root
+      - name: Server log
+        if: always()
+        run: docker logs api || true

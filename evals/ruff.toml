@@ -1,0 +1,5 @@
+# Same rules as the backend.
+extend = "../backend/pyproject.toml"
+
+[lint.per-file-ignores]
+"test_checks.py" = ["S101"]  # assert is how pytest works

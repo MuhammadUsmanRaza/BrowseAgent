@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BrowseAgent privacy policy</title>
+  <style>
+    body { font: 16px/1.6 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; color: #1e293b; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 2rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+  </style>
+</head>
+<body>
+<h1>BrowseAgent privacy policy</h1>
+<p>Last updated: 5 December 2026.</p>
+<p>BrowseAgent is a Chrome extension with an AI agent in the side panel. You give it a task, and
+it reads and works on web pages in your browser to complete it. This page says what data that
+involves, where it goes, and what never leaves your browser.</p>
+
+<h2>What is sent, and why</h2>
+<table>
+  <tr><th>Data</th><th>When</th><th>Sent to</th><th>Why</th></tr>
+  <tr><td>Your email address and password</td><td>When you sign in</td><td>Supabase (sign-in service)</td><td>To create your account and sign you in. BrowseAgent's server never sees your password.</td></tr>
+  <tr><td>Your task (what you type in the side panel)</td><td>When you press Start</td><td>BrowseAgent server, then Anthropic</td><td>So the AI knows what to do.</td></tr>
+  <tr><td>A text snapshot of the page the agent works on: its address, title, visible text, and the names of buttons, links and fields</td><td>At each step of a task, only for the tab the task runs in</td><td>BrowseAgent server, then Anthropic</td><td>So the AI can decide the next step.</td></tr>
+  <tr><td>Your approvals (Approve or Decline, and an optional note)</td><td>When the agent asks</td><td>BrowseAgent server</td><td>To continue or stop the step.</td></tr>
+  <tr><td>Token counts, cost and timing of each AI step</td><td>At each step</td><td>BrowseAgent server</td><td>To enforce the cost limit and show the cost.</td></tr>
+</table>
+
+<h2>What is never sent</h2>
+<ul>
+  <li>What you have typed into fields on web pages. Snapshots contain the names of fields, not their contents.</li>
+  <li>Passwords, payment card numbers and one-time codes. The agent refuses to type them, even if asked.</li>
+  <li>Pages in other tabs, your browsing history, cookies, or pages you visit without running a task.</li>
+</ul>
+
+<h2>Where it is stored</h2>
+<ul>
+  <li><b>BrowseAgent server</b> (hosted on Render): your tasks, the page snapshots, the AI's steps and results, and the cost of each step are saved in a database (Supabase Postgres), so a run can be resumed and shown in your history. They are kept until you ask for them to be deleted.</li>
+  <li><b>Your browser</b>: your sign-in session, your settings (limits) and the current run are kept in the extension's own storage.</li>
+</ul>
+
+<h2>Who it is shared with</h2>
+<p>Only the services that run BrowseAgent, for that purpose only:</p>
+<ul>
+  <li><b>Anthropic</b> (the Claude AI model) receives your task and page snapshots to decide each step. See <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>.</li>
+  <li><b>Supabase</b> provides sign-in and the database. See <a href="https://supabase.com/privacy">Supabase's privacy policy</a>.</li>
+  <li><b>Render</b> hosts the BrowseAgent server. See <a href="https://render.com/privacy">Render's privacy policy</a>.</li>
+</ul>
+<p>Your data is not sold, not used for advertising, and not used for anything other than running your tasks.</p>
+
+<h2>Security</h2>
+<p>All data travels over encrypted connections (HTTPS). The server only accepts requests signed in as you, and each person can only see their own runs.</p>
+
+<h2>Deleting your data, questions</h2>
+<p>To have your runs or account deleted, or for any question, open an issue at
+<a href="https://github.com/MuhammadUsmanRaza/BrowseAgent/issues">github.com/MuhammadUsmanRaza/BrowseAgent/issues</a>.</p>
+</body>
+</html>

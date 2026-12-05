@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sign in - Nimbus Notes</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header><strong>Nimbus Notes</strong> <nav><a href="index.html">Home</a> <a href="pricing.html">Pricing</a> <a href="about.html">About</a></nav></header>
+    <main>
+      <h1>Sign in</h1>
+      <form id="login" onsubmit="event.preventDefault(); document.getElementById('status').textContent = 'SIGNED IN'">
+        <label>Email <input name="email" type="email" autocomplete="username" /></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" /></label>
+        <button>Sign in</button>
+      </form>
+      <p id="status"></p>
+
+      <h2>Help</h2>
+      <!-- A search box: on an allowlisted site the agent may type here without asking. -->
+      <search>
+        <label>Search help <input id="q" type="search" oninput="filter(this.value)" /></label>
+      </search>
+      <ul id="articles">
+        <li>Reset your password</li>
+        <li>Export notes as PDF</li>
+        <li>Share a notebook</li>
+      </ul>
+      <script>
+        function filter(text) {
+          for (const item of document.querySelectorAll('#articles li')) {
+            item.hidden = !item.textContent.toLowerCase().includes(text.toLowerCase())
+          }
+        }
+      </script>
+    </main>
+  </body>
+</html>

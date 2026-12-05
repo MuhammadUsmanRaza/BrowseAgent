@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "BrowseAgent",
+  "version": "0.3.0",
+  "description": "An AI agent in your side panel that shows every step and asks before anything risky.",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqmWAyfe/ZDz3szkxIOBvYZ8GtGsS/JWGWlSknbb6r556VCEGvB7R9g2G+lBO/BkZUlqh+yKeDJyhtCM9mjZMxTRhhfJj8rj/gcD/vqNMNIgW8/uhXbVl4a+6qk7GN4doSYUnvjhIp8c5IYBKLX8KHlGDOcTCDVm6DM7hKPAVzm+NnPLaPNcdg70SnbNS+veuUzZMC5w5vU3e5xEk9vRxSg5sfZelb3khKZfBuwy2S1TomzcovmwiYZec9wIWyFVJGGgH/5dYqgtYYv/wOSsinDJ3EGeYJahpejV6sCon4EdMnlMdumm8SmRk1rU7W99y1wWTImyTuhh5M4KRcOdoGwIDAQAB",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open BrowseAgent"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

@@ -1,0 +1,11 @@
+# Only what the server needs goes into the image. Never secrets.
+.env
+.env.*
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+runs/
+tests/
+Dockerfile
+.dockerignore
