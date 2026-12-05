@@ -11,6 +11,8 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    env:
+      UV_PYTHON: "3.12"   # the Python of the Docker image Render runs
     defaults:
       run:
         working-directory: backend
